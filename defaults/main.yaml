@@ -218,13 +218,6 @@ sandbox_api_queue_check_interval: 30s
 
 now_time_utc: "{{ now(utc=true, fmt='%FT%TZ') }}"
 
-# Variables from secret via the aws_sandbox_manager variable
-dynamodb_pool_table: "{{ aws_sandbox_manager.pool_table | default('accounts') }}"
-dynamodb_pool_region: "{{ aws_sandbox_manager.pool_region | default('us-east-1') }}"
-pool_manager_aws_access_key_id: "{{ aws_sandbox_manager.pool_manager_aws_access_key_id | default(None) }}"
-pool_manager_aws_secret_access_key: "{{ aws_sandbox_manager.pool_manager_aws_secret_access_key | default(None) }}"
-pool_manager_vault_password: "{{ aws_sandbox_manager.pool_manager_vault_password | default(None) }}"
-
 # Reservation
 sandbox_api_reservation: >-
   {{ __meta__.sandbox_api.reservation
